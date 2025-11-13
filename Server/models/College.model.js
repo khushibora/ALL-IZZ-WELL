@@ -35,12 +35,6 @@ const collegeSchema = new mongoose.Schema({
     default: 'private'
   },
 
-  createdBy: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Admin',
-    required: true
-  },
-
 }, {
   timestamps: true
 });

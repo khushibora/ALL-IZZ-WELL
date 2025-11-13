@@ -4,7 +4,7 @@ import { getAdminsDataController, getStudentsDataController } from '../../contro
 
 const router = express.Router();
 
-router.get('/admin/getadminData',authCheck, superAdminCheck, getAdminsDataController);
-router.get('/admin/getStudentsData',authCheck, adminCheck, getStudentsDataController);
+router.get('/getadminData',authCheck, superAdminCheck, getAdminsDataController);
+router.get('/getStudentsData',authCheck, adminCheck, getStudentsDataController);
 
 export default router;
