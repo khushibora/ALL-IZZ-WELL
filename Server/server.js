@@ -4,6 +4,7 @@ import { db } from './lib/DB.js';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import authRoutes from './routes/admins/auth.route.js'
+import dashboardRoutes from './routes/admins/dashboards.route.js'
 dotenv.config();
 const app = express();
 app.use(cors());
@@ -13,7 +14,7 @@ app.use(express.urlencoded({extended: true}));
 
 const PORT = process.env.PORT || 4000;
 
-app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/auth/admin', authRoutes);
 app.use('/api/v1/dashboards', dashboardRoutes);
 
 app.listen(PORT, ()=>{

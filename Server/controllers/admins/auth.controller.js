@@ -90,3 +90,4 @@ export const adminLogoutController = async (req, res)=>{
     res.status(500).json({error:`error in adminLogoutController: ${error}`})
     }
 }
+

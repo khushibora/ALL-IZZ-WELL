@@ -7,32 +7,11 @@ const collegeSchema = new mongoose.Schema({
     unique: true,
     trim: true
   },
-
-  collegeCode: {
-    type: String,
-    required: true,
-    unique: true,
-    uppercase: true,
-    minlength: 3,
-    maxlength: 10
-  },
   
   adminId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Admin',
     required: true
-  },
-
-  establishedYear: {
-    type: Number,
-    min: 1800,
-    max: new Date().getFullYear()
-  },
-
-  collegeType: {
-    type: String,
-    enum: ['government', 'private', 'autonomous'],
-    default: 'private'
   },
 
 }, {
