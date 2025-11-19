@@ -1,11 +1,15 @@
+import { Route, Routes } from 'react-router-dom'
 import './App.css'
-import { Layout } from './layout'
-function App() {
+import Layout from './layout/Layout'
+import Login from './pages/Login'
+import Register from './pages/Register'
 
+function App() {
   return (
-    <div className='bg-red-300 mx-auto w-full h-screen'>
-      <Layout/>
-    </div>
+      <Routes>
+        <Route path='/' element={<Layout><Register/></Layout>}/>
+        <Route path='/login' element={<Layout><Login/></Layout>}/>
+      </Routes>
   )
 }
 
