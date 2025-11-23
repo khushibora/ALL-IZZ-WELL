@@ -4,12 +4,13 @@ import parsePhoneNumber from 'libphonenumber-js';
 
 export const adminLoginController = async (req, res)=>{
    try {
-    const {username, password} = req.body;
-    if(!username || !password) return res.status(401).json({error: "Username and Password is required"});
+    const {email, password} = req.body;
+    console.log(password);
+    if(!email || !password) return res.status(401).json({error: "Email and Password is required"});
 
-    const admin = await Admin.findOne({username});
+    const admin = await Admin.findOne({email});
     if(!admin){
-       return res.status(404).json({error: "username not Not found"});
+       return res.status(404).json({error: "User not Not found"});
     }
 
     const isMatch = await admin.comparePassword(password);
@@ -45,15 +46,15 @@ export const adminLoginController = async (req, res)=>{
 
 export const adminRegisterController = async (req, res)=>{
    try {
-     const {email, password, phoneNumber}= req.body;
+     const {email, password}= req.body;
  
-     if(!email || !password || !phoneNumber || !college){
+     if(!email || !password){
         return res.status(401).json({error: "Fields are required"});
      }
 
      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-     if(!emailRegex(email)){
+     if(!emailRegex.test(email)){
         return res.status(401).json({error: "Email is not valid!"});
      }
 
@@ -61,23 +62,14 @@ export const adminRegisterController = async (req, res)=>{
         return res.status(401).json({error: "Password must be atleast of 6 characters"});
      }
 
-     const phonenumber = parsePhoneNumber(phoneNumber);
-
-     if(!phonenumber.isValid){
-        return res.status(401).json({error: "Phone number is not valid"});
-     }
-
-
      const admin = await Admin.create({
-        email, password, phoneNumber
+        email, password, role: 'admin'
      })
-     
-     //work in progress
 
-
+     return res.status(201).json(admin);
    } catch (error) {
-    console.log(`error in adminAuthController: ${error}`);
-    res.status(500).json({error:`error in adminAuthController: ${error}`})
+    console.log(`error in admin register controller: ${error}`);
+    res.status(500).json({error:`error in admin register controller: ${error}`})
    }
 }
 

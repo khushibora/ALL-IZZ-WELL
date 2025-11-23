@@ -2,14 +2,6 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 
 const adminSchema = new mongoose.Schema({
-  username: {
-    type: String,
-    required: [true,'Username is required'],
-    unique: true,
-    trim: true,
-    minlength: 3,
-    maxlength: 50
-  },
   password: {
     type: String,
     required: [true,"password is required"],
@@ -28,20 +20,15 @@ const adminSchema = new mongoose.Schema({
     required: true
   },
 
-  phoneNumber:{
-    type: String,
-    required: function(){
-      return this.role === 'admin';
-    }
+  verifyOtp:{
+    type:String,
+    default: ""
   },
-
-  collegeId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'College',
-    required: function() {
-      return this.role === 'admin';
-    }
-  },
+  expiryOtp:{
+    type: Date,
+    default: 0
+  }
+  ,
 
   approved:{
     type:Boolean,
@@ -49,10 +36,8 @@ const adminSchema = new mongoose.Schema({
     required: function(){
       return this.role === 'admin';
     }
-  },
-}, {
-  timestamps: true
-});
+  }
+}, {timestamps: true});
 
 
 adminSchema.pre('save', async function(next) {
