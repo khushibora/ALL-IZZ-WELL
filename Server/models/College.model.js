@@ -7,12 +7,24 @@ const collegeSchema = new mongoose.Schema({
     unique: true,
     trim: true
   },
-  
-  adminId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Admin',
-    required: true
+
+  collegeId:{
+    type: String,
+    requried: true,
   },
+
+  phoneNumber: {
+    type: String,
+    required: true,
+    unique: true
+  },
+
+  officialDocument:{
+    type:String,
+    required: true
+  }
+
+  
 
 }, {
   timestamps: true

@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Mail, Lock, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
+import { useCreateMyUser } from '../api/MyUserAuth';
 
 // Validation schemas
 const loginSchema = z.object({
@@ -36,9 +37,10 @@ export function RegisterForm() {
     resolver: zodResolver(otpSchema),
   });
 
+  const {createMyUser,isPending, isError, isSuccess } = useCreateMyUser();
+
   const onSubmitLogin = async (data) => {
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await createMyUser(data.email, data.password);
     console.log('Registration data:', data);
     
     // Save email and switch to OTP form
@@ -58,7 +60,7 @@ export function RegisterForm() {
   return (
     <>
       {!showOtpForm ? (
-        <div className="bg-green-200 rounded-lg shadow-md p-8 w-full max-w-md">
+        <div className="bg-green-200 rounded-lg p-8 w-full max-w-md">
           <div className="flex items-center justify-center mb-6">
             <Lock className="w-8 h-8 text-green-600 mr-2" />
             <h2 className="text-2xl font-bold text-gray-800">Register</h2>
@@ -96,7 +98,7 @@ export function RegisterForm() {
                   id="password"
                   type="password"
                   {...registerLogin('password')}
-                  className={`w-full pl-10 pr-4 py-2 border bg-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none ${
+                  className={`w-full pl-10 pr-4 py-2 border bg-white rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none ${
                     loginErrors.password ? 'border-red-500' : 'border-gray-300'
                   }`}
                   placeholder="••••••••"
@@ -117,7 +119,7 @@ export function RegisterForm() {
           </form>
         </div>
       ) : (
-        <div className="bg-green-200 rounded-lg shadow-md p-8 w-full max-w-md">
+        <div className="bg-green-200 rounded-lg p-8 w-full max-w-md">
           <div className="flex items-center justify-center mb-6">
             <ShieldCheck className="w-8 h-8 text-green-600 mr-2" />
             <h2 className="text-2xl font-bold text-gray-800">Verify Email</h2>
