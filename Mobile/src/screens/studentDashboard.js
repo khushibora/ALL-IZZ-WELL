@@ -1,295 +1,201 @@
 import React from 'react';
-import { Dimensions } from "react-native";
-const { width } = Dimensions.get("window");
-
-
 import {
   View,
   Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
   Image,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+  StatusBar,
 } from 'react-native';
-import CardItem from '../components/CardItem';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 
-
-const StudentDashboard = ({ navigation }) => {
-  // Get current time for greeting
-  const getGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 12) return 'Good Morning';
-    if (hour < 18) return 'Good Afternoon';
-    return 'Good Evening';
-  };
-
-
+export default function studentDashboard() {
   return (
-    <View style={styles.container}>
-  
-      {/* Curved Header */}
-      <View style={styles.curvedHeader}>
-        <Image
-          source={require('../../assets/icon.png')}
-          style={styles.logo}
-          resizeMode="contain"
-        />
-      </View>
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="dark-content" backgroundColor="#bcdcb8" />
+      
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+        
+        {/* Header */}
+        <View style={styles.header}>
+          <TouchableOpacity style={styles.back} accessibilityLabel="Back">
+            <Text style={styles.backText}>‹</Text>
+          </TouchableOpacity>
 
-      
-          <ScrollView
-            style={styles.scrollView}
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-          >
-      
-        {/* Daily Suggestion Card */}
-        <View style={styles.suggestionCard}>
-          <View style={styles.suggestionHeader}>
-            <Text style={styles.suggestionIcon}>💡</Text>
-            <Text style={styles.suggestionTitle}>Daily Suggestion</Text>
+          <Image
+            source={require('../../assets/logo.png')}
+            style={styles.logo}
+            resizeMode="cover"
+          />
+
+          <TouchableOpacity style={styles.langPill}>
+            <Text style={styles.langText}>English ▾</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Title part */}
+        <View style={styles.titleWrap}>
+          <Text style={styles.title}>Student Portal</Text>
+
+          <View style={styles.userRow}>
+            <Text style={styles.icon}>🔔</Text>
+            <Text style={[styles.icon, { marginLeft: 8 }]}>👤</Text>
+            <Text style={styles.username}>Rancho</Text>
           </View>
-          <Text style={styles.suggestionText}>
-            Take a moment today to practice deep breathing exercises. Find a quiet space and breathe in for 4 counts, hold for 4, and exhale for 4.
+
+          <Text style={styles.quote}>
+            "The best way out is always through." – Robert Frost
           </Text>
         </View>
 
-        {/* Quick Access Section */}
-        <Text style={styles.sectionTitle}>Quick Access</Text>
-
-        {/* Row 1: Mood Logs & Journal */}
-        <View style={styles.cardRow}>
-          <View style={styles.halfCard}>
-            <CardItem
-              title="Mood Logs"
-              description="Track your daily mood"
-              icon="😊"
-              color="#6B73FF"
-              onPress={() => navigation.navigate('MoodLogs')}
-            />
-          </View>
-          <View style={styles.halfCard}>
-            <CardItem
-              title="Journal"
-              description="Express your thoughts"
-              icon="📝"
-              color="#FF6B9D"
-              onPress={() => navigation.navigate('Journal')}
-            />
-          </View>
-        </View>
-
-        {/* Counselor Card with Preference */}
-        <View style={styles.counselorCard}>
-          <CardItem
-            title="Counselor"
-            description="Talk to a professional counselor"
-            icon="💬"
-            color="#FFB84D"
-            onPress={() => navigation.navigate('Counselor')}
-          >
-            <Text style={styles.preferenceLabel}>Preference:</Text>
-            <View style={styles.preferenceButtons}>
-              <TouchableOpacity style={[styles.preferenceButton, { marginRight: 8 }]}>
-                <Text style={styles.preferenceButtonText}>👨 Male</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.preferenceButton}>
-                <Text style={styles.preferenceButtonText}>👩 Female</Text>
-              </TouchableOpacity>
+        {/* Feature circles */}
+        <View style={styles.circlesRow}>
+          {['🧠', '📄', '🧘', '✏️'].map((icon, index) => (
+            <View key={index} style={styles.circle}>
+              <Text style={styles.circleIcon}>{icon}</Text>
             </View>
-          </CardItem>
+          ))}
         </View>
 
-        {/* Row 2: AI Chatbot & Community */}
-        <View style={styles.cardRow}>
-          <View style={styles.halfCard}>
-            <CardItem
-              title="AI Chatbot"
-              description="Get instant support"
-              icon="🤖"
-              color="#4ECDC4"
-              onPress={() => navigation.navigate('Chatbot')}
-            />
-          </View>
-          <View style={styles.halfCard}>
-            <CardItem
-              title="Community"
-              description="Connect with others"
-              icon="👥"
-              color="#95E1D3"
-              onPress={() => navigation.navigate('Community')}
-            />
-          </View>
+        <Text style={styles.circlesCaption}>Personalised inspiring & educational shorts</Text>
+
+        {/* Booking */}
+        <View style={styles.bookingWrap}>
+          <Text style={styles.bookingText}>
+            🔔 Booking <Text style={styles.approved}>approved</Text> by counsellor Dr. Strange
+          </Text>
+          <TouchableOpacity>
+            <Text style={styles.bookingLink}>Click here to see more details</Text>
+          </TouchableOpacity>
         </View>
 
-        {/* Tests Section */}
-        <Text style={styles.sectionTitle}>Mental Health Tests</Text>
-        <View style={styles.testsContainer}>
-          <View style={styles.testCard}>
-            <CardItem
-              title="PHQ-9"
-              description="Depression screening test"
-              icon="📊"
-              color="#A8E6CF"
-              onPress={() => navigation.navigate('PHQ9')}
-            />
-          </View>
-          <View style={styles.testCard}>
-            <CardItem
-              title="GAD-7"
-              description="Anxiety screening test"
-              icon="📋"
-              color="#C7CEEA"
-              onPress={() => navigation.navigate('GAD7')}
-            />
-          </View>
+        {/* Grid menu */}
+        <View style={styles.grid}>
+          {[
+            { label: 'Take Test', icon: '📋' },
+            { label: 'Mood Track', icon: '🖤' },
+            { label: 'Journal', icon: '📓' },
+            { label: 'Resources', icon: '💡' },
+            { label: 'BuddyBot', icon: '🤖' },
+            { label: 'Community', icon: '🤝' },
+            { label: 'Counselling & Booking', icon: '📅' },
+          ].map((item, index) => (
+            <TouchableOpacity key={index} style={styles.tile}>
+              <Text style={styles.tileIcon}>{item.icon}</Text>
+              <Text style={styles.tileLabel}>{item.label}</Text>
+            </TouchableOpacity>
+          ))}
         </View>
 
-        {/* Bottom Spacing */}
-        <View style={styles.bottomSpacer} />
+        <TouchableOpacity style={styles.sosButton}>
+          <Text style={styles.sosText}>SOS</Text>
+        </TouchableOpacity>
+
+        <View style={{ height: 24 }} />
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#8fbc8f'
-  },
-//curvedHeader styles
-  curvedHeader: {
-  width: width,               // full screen width
-  height: width / 5,          // half width = semicircle height
-  backgroundColor: "#5C2E0B",
-  borderBottomLeftRadius: width/2,
-  borderBottomRightRadius: width/2,
-  overflow: "hidden",         // keeps shape clean
-  justifyContent: "center",
-  alignItems: "center",
-  alignSelf: "center",
-},
-
-//styles for logo
-logoContainer: {
-  position: 'absolute',
-  bottom: -40, // pushes the logo down over the curve
-  alignSelf: 'center',
-  backgroundColor: '#ffffff', // white background circle
-  width: 80,
-  height: 80,
-  borderRadius: 40,
-  justifyContent: 'center',
-  alignItems: 'center',
-  elevation: 5, // shadow for Android
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 3 },
-  shadowOpacity: 0.3,
-  shadowRadius: 4,
-},
-
-logo: {
-  width: 300,
-  height: 300,
-  resizeMode: 'contain',
-},
-
-
-headerTitle: {
-  color: 'white',
-  fontSize: 20,
-  fontWeight: 'bold',
-},
-
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: 20,
-  },
-  suggestionCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 20,
-    marginBottom: 25,
-    shadowColor: '#6B73FF',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 4,
-  },
-  suggestionHeader: {
-    flexDirection: 'row',
+  safe: { flex: 1, backgroundColor: '#e6f6f2' },
+  container: { alignItems: 'center', paddingBottom: 30 },
+  header: {
+    width: '100%',
+    height: 140,
+    backgroundColor: '#bcdcb8',
+    borderBottomLeftRadius: 36,
+    borderBottomRightRadius: 36,
     alignItems: 'center',
-    marginBottom: 12,
+    justifyContent: 'center',
+    position: 'relative',
+    paddingTop: 6,
   },
-  suggestionIcon: {
-    fontSize: 24,
-    marginRight: 10,
+  back: { position: 'absolute', left: 16, top: 16 },
+  backText: { fontSize: 28, fontWeight: '600', color: '#2d4f45' },
+  logo: {
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    borderWidth: 2,
+    borderColor: '#729c7f',
+    backgroundColor: '#ffffff',
   },
-  suggestionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#2D3436',
+  langPill: {
+    position: 'absolute',
+    right: 14,
+    top: 20,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.8)',
   },
-  suggestionText: {
-    fontSize: 14,
-    color: '#636E72',
-    lineHeight: 20,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#2D3436',
-    marginBottom: 15,
-    marginTop: 5,
-  },
-  cardRow: {
+  langText: { fontSize: 12, color: '#243b35' },
+  titleWrap: { marginTop: 18, alignItems: 'center', width: '90%' },
+  title: { fontSize: 28, fontWeight: '800', color: '#153233' },
+  userRow: { flexDirection: 'row', marginTop: 6, alignItems: 'center' },
+  icon: { fontSize: 18 },
+  username: { marginLeft: 8, fontSize: 16, fontWeight: '600', color: '#163c36' },
+  quote: { marginTop: 6, textAlign: 'center', color: '#5a6f6a', fontStyle: 'italic' },
+  circlesRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 15,
+    width: '85%',
+    marginTop: 18,
   },
-  halfCard: {
-    width: '48%',
-  },
-  counselorCard: {
-    marginBottom: 15,
-  },
-  preferenceLabel: {
-    fontSize: 12,
-    color: '#636E72',
-    marginBottom: 8,
-    fontWeight: '500',
-  },
-  preferenceButtons: {
-    flexDirection: 'row',
-  },
-  preferenceButton: {
-    flex: 1,
-    backgroundColor: '#F8F9FA',
-    borderRadius: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 10,
+  circle: {
+    width: 66,
+    height: 66,
+    borderRadius: 33,
+    backgroundColor: '#e6f6ef',
     alignItems: 'center',
+    justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#9fbfae',
   },
-  preferenceButtonText: {
-    fontSize: 12,
-    color: '#636E72',
-    fontWeight: '500',
+  circleIcon: { fontSize: 28 },
+  circlesCaption: { marginTop: 10, textAlign: 'center', color: '#486b62' },
+  bookingWrap: {
+    width: '90%',
+    marginTop: 18,
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: '#c7dbd3',
   },
-  testsContainer: {
-    marginBottom: 0,
+  bookingText: { fontWeight: '600', color: '#21433d' },
+  approved: { color: '#1c7a32' },
+  bookingLink: { marginTop: 6, color: '#0a66ff' },
+  grid: {
+    width: '90%',
+    marginTop: 12,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
   },
-  testCard: {
-    marginBottom: 12,
+  tile: {
+    width: '47%',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingVertical: 18,
+    marginVertical: 8,
+    alignItems: 'center',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
   },
-  bottomSpacer: {
-    height: 30,
+  tileIcon: { fontSize: 22, marginBottom: 6 },
+  tileLabel: { fontSize: 14, fontWeight: '700', color: '#111' },
+  sosButton: {
+    marginTop: 18,
+    backgroundColor: '#9f1b1b',
+    paddingVertical: 12,
+    paddingHorizontal: 48,
+    borderRadius: 10,
   },
+  sosText: { color: '#fff', fontSize: 18, fontWeight: '800' },
 });
-
-export default StudentDashboard;
-

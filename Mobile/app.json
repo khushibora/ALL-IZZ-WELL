@@ -10,6 +10,7 @@
     "runtimeVersion": {
       "policy": "sdkVersion"
     },
+    "platforms": ["android", "ios"],
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -28,9 +29,6 @@
         "backgroundColor": "#ffffff"
       },
       "package": "com.allizzwell.app"
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-asset"
